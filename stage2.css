@@ -1,0 +1,64 @@
+/* 页面导航和保质期提示沿用现有主题变量。 */
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px max(10px,calc((100vw - 760px)/2)) calc(6px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1.5px solid var(--line);box-shadow:0 -3px 10px #0001}
+.bottom-nav button{border:0;background:transparent;color:var(--muted);min-height:44px;padding:5px 3px;font-size:14px;font-weight:600}
+.bottom-nav button[aria-current=page]{background:var(--highlight);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.fridge-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+#urgent-toggle{background:var(--highlight);font-weight:700}
+.urgent-list,.settings-panel{border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:12px;margin-top:10px}
+.urgent-row{display:block;width:100%;text-align:left;margin:5px 0;background:var(--field)}
+.expiry-note{font-size:12px;color:var(--page-ink,var(--muted));margin:7px 0}
+.food .expiry-marker{display:inline-block;margin-left:3px;font:normal 14px system-ui,sans-serif;-webkit-text-stroke:0;text-shadow:none;vertical-align:middle}
+.expiry-soon .food-name{animation:food-wiggle 2.8s ease-in-out infinite;transform-origin:50% 80%}
+.expiry-expired .food-name{transform:rotate(-4deg);text-decoration:underline wavy #c35c79;text-underline-offset:4px}
+.expiry-frozen .expiry-marker{filter:drop-shadow(0 0 2px #8bcfff)}
+@keyframes food-wiggle{0%,75%,100%{transform:rotate(0)}80%,90%{transform:rotate(-2deg)}85%,95%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.expiry-soon .food-name{animation:none;text-decoration:underline dotted}}
+.settings-panel h2{font-size:19px;margin:0 0 8px}.settings-panel+.settings-panel{margin-top:14px}
+#page-money .money-panel{margin-top:0}#money-period{max-width:230px}
+#expiry-fields:disabled{opacity:.7}
+.expense-actions{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.food-container{border:1.5px solid var(--line)!important;border-radius:9px;background:var(--panel)!important;box-shadow:inset 0 3px 0 #ffffff50,0 2px 0 var(--shadow);padding:8px 9px 5px}
+.food-tap{animation:food-tap .18s ease-in-out}
+@keyframes food-tap{0%,100%{translate:0 0}30%{translate:-3px 0}65%{translate:3px 0}}
+.food .discard-note{color:var(--ink);font-weight:800}
+#expense-delete-dialog .actions,#opening-alert .actions{display:flex;gap:8px;justify-content:flex-end}
+@media(prefers-reduced-motion:reduce){.food-tap{animation:none}}
+.disposal{display:flex;flex-direction:column;gap:8px;min-width:0}
+.girl-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px dashed var(--line);border-radius:17px;background:var(--panel);padding:5px;min-height:90px;color:var(--ink);text-align:center}
+.girl-zone small{font-size:12px;color:var(--muted)}
+.girl-art{width:min(100%,105px);height:auto;display:block}
+:root{--girl-hair:#789c70}
+:root[data-theme=purple]{--girl-hair:#9c83c4}
+:root[data-theme=pink]{--girl-hair:#d28ba8}
+:root[data-theme=cream]{--girl-hair:#b18a55}
+:root[data-theme=blue]{--girl-hair:#78a8ce}
+:root[data-theme=dark]{--girl-hair:#73c9f2}
+.girl-hair{fill:var(--girl-hair)}
+.girl-mouth{transform-box:view-box;transform-origin:50% 61%}
+.girl-eating .girl-mouth{animation:girl-chew 1s ease-in-out}
+@keyframes girl-chew{0%,100%{transform:scale(1)}15%,45%{transform:scale(2,4)}30%,60%,80%{transform:scale(1.3,.7)}70%,90%{transform:scale(1.5,1.8)}}
+.rating-feedback{position:fixed;z-index:30;left:50%;top:15%;transform:translateX(-50%);background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:12px 20px;box-shadow:0 4px 12px #0002;text-align:center;pointer-events:none;font-weight:700}
+.rating-feedback.healthy{animation:rating-sparkle .65s ease-out}
+.rating-feedback.healthy::before,.rating-feedback.healthy::after{content:"✧";position:absolute;top:-12px;color:#d99232;font-size:23px}
+.rating-feedback.healthy::before{left:-12px}.rating-feedback.healthy::after{right:-12px}
+@keyframes rating-sparkle{0%{scale:.8;opacity:0}60%{scale:1.08}100%{scale:1;opacity:1}}
+:root[data-animations=off] .food-tap,:root[data-animations=off] .expiry-soon .food-name,:root[data-animations=off] .girl-eating .girl-mouth,:root[data-animations=off] .rating-feedback{animation:none!important}
+@media(prefers-reduced-motion:reduce){.girl-eating .girl-mouth,.rating-feedback{animation:none!important}}
+.spark-burst{position:absolute;left:50%;top:0;width:4px;height:4px;border-radius:50%;background:#e9a636;box-shadow:0 -20px #e9a636,14px -14px #e88b9c,20px 0 #83bca0,14px 14px #e9a636,-14px -14px #83bca0,-20px 0 #e88b9c,-14px 14px #e9a636;animation:burst-out .7s ease-out both;pointer-events:none}
+@keyframes burst-out{0%{scale:.2;opacity:0}35%{opacity:1}100%{scale:1.5;opacity:0}}
+:root[data-animations=off] .spark-burst{display:none}
+@media(prefers-reduced-motion:reduce){.spark-burst{display:none}}
+.firework-canvas{position:fixed;inset:0;z-index:35;pointer-events:none}
+.rating-feedback{pointer-events:none}
+.rating-feedback.snack{display:flex;flex-direction:column;align-items:center;gap:5px}
+.big-thumb{font-size:clamp(56px,18vw,100px);line-height:1.1;display:block;transform-origin:50% 80%;animation:thumb-wobble 3s ease-in-out both}
+@keyframes thumb-wobble{0%{transform:scale(.35) rotate(0)}12%{transform:scale(1.25) rotate(-12deg)}25%,45%,65%,85%{transform:scale(1.15) rotate(12deg)}35%,55%,75%,95%{transform:scale(1.15) rotate(-12deg)}100%{transform:scale(1) rotate(0)}}
+:root[data-animations=off] .big-thumb{animation:none}
+@media(prefers-reduced-motion:reduce){.big-thumb{animation:none}}
+.trash,.girl-zone{position:relative;cursor:pointer}
+.zone-bubble{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);white-space:nowrap;z-index:8;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:7px 11px;box-shadow:0 3px 7px #0002;font-size:14px;font-weight:700;pointer-events:none}
+.zone-bubble::after{content:"";position:absolute;top:100%;left:calc(50% - 5px);border:5px solid transparent;border-top-color:var(--line)}
+.zone-bubble.bubble-pop{animation:zone-bubble-pop .25s ease-out}
+@keyframes zone-bubble-pop{from{opacity:0;scale:.8}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:reduce){.zone-bubble.bubble-pop{animation:none}}

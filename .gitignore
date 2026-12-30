@@ -1,0 +1,31 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets*
+credentials*
+
+# Personal exports and backups
+*backup*.json
+*export*.json
+*备份*.json
+*导出*.json
+data/
+private/
+
+# Python, tools and operating systems
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

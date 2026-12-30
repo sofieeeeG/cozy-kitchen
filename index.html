@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="green">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e4efe3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="appearance.css">
+  <link rel="stylesheet" href="stage2.css">
+  <link rel="stylesheet" href="recipes.css">
+  <link rel="stylesheet" href="wellness.css">
+  <title>我的小冰箱</title>
+</head>
+<body>
+  <main class="page">
+<header class="heading"><div class="eyebrow script">惬意小厨</div><h1>我的小冰箱 <span>♡</span></h1><p>给食材找个舒服的家。</p></header>
+    <section id="page-fridge" class="app-page" aria-label="冰箱页">
+    <div class="toolbar"><button id="add-food" class="primary">＋ 添加食材</button><button id="add-cabinet">＋ 添加柜子</button></div>
+    <div class="fridge-actions"><button id="urgent-toggle" class="mini" aria-expanded="false" aria-controls="urgent-list">要赶紧吃 (0)</button><button id="swap" class="mini">⇅ 调换冷藏冷冻</button></div>
+    <div id="urgent-list" class="urgent-list" hidden></div><p class="expiry-note">保质期提醒仅供参考，请以食物实际状态为准。</p>
+    <p class="hint">单击食材有反馈，双击可编辑。拖动食材可以摆放，拖给小女孩表示吃完。</p>
+    <section class="fridge" aria-label="冰箱">
+      <div class="fridge-top"><span class="flower">✿</span> 小冰箱 <span class="light"></span></div>
+      <div id="cabinets"></div>
+      <div class="fridge-feet" aria-hidden="true"></div>
+    </section>
+    <section class="outside" aria-label="冰箱外">
+      <div class="box-zone" data-zone="box"><h2>纸箱 <span>♡</span></h2><p>暂时放这里</p><div class="items canvas"></div></div>
+      <div class="disposal"><div id="trash-zone" class="trash" data-zone="trash" role="button" tabindex="0" aria-label="点垃圾桶">
+        <span id="trash-bubble" class="zone-bubble" hidden>有要扔的吗？</span><div class="bin-art" aria-hidden="true"></div><h2>垃圾桶</h2><p>拖入表示扔掉</p></div>
+      <div id="girl-zone" class="girl-zone" data-zone="eat" role="button" tabindex="0" aria-label="点小女孩">
+        <span id="girl-bubble" class="zone-bubble" hidden>我饿啦～</span>
+        <svg class="girl-art" viewBox="0 0 120 112" aria-hidden="true">
+          <path class="girl-hair" d="M28 38Q5 28 8 55Q10 74 25 67L35 48M92 38Q115 28 112 55Q110 74 95 67L85 48"/>
+          <path fill="#ed94ad" d="M23 39l8 3-4 8-8-5zM97 39l-8 3 4 8 8-5z"/>
+          <path fill="#f4b6c7" d="M32 111Q34 87 60 86Q86 87 88 111Z"/>
+          <ellipse class="girl-hair" cx="60" cy="48" rx="35" ry="38"/>
+          <ellipse fill="#ffe5d5" cx="60" cy="56" rx="30" ry="29"/>
+          <path class="girl-hair" d="M29 45Q33 13 60 18Q86 15 92 44Q75 43 63 30Q54 45 29 45Z"/>
+          <circle fill="#423342" cx="48" cy="55" r="4"/><circle fill="#423342" cx="72" cy="55" r="4"/>
+          <circle fill="white" cx="49" cy="54" r="1.2"/><circle fill="white" cx="73" cy="54" r="1.2"/>
+          <ellipse fill="#f3a4a5" cx="39" cy="64" rx="5" ry="3"/><ellipse fill="#f3a4a5" cx="81" cy="64" rx="5" ry="3"/>
+          <ellipse class="girl-mouth" fill="#984b59" cx="60" cy="68" rx="5" ry="2.5"/>
+        </svg><strong>吃完啦</strong><small>拖给小女孩</small>
+      </div></div>
+    </section>
+    <section id="external" class="external" aria-label="外置储物柜"></section>
+    </section>
+    <section id="page-money" class="app-page" aria-label="花费页" hidden>
+    <section class="money-panel"><h2>花费明细</h2><label>查看月份<select id="money-period"></select></label><p id="total"></p><div id="price-records"></div><p class="money-note">汇率仅用于参考。联网查询只发送币种和日期，来源为 Frankfurter。</p></section>
+    </section>
+    <section id="page-eating" class="app-page" aria-label="吃什么页" hidden>
+      <div class="recipe-toolbar"><h2>食谱便签</h2><button id="recipe-add" class="primary">＋ 新增食谱</button></div>
+      <div id="recipe-tabs" class="recipe-tabs" aria-label="食谱标签"></div>
+      <article id="recipe-note" class="recipe-note"></article>
+    </section>
+    <section id="page-nutrition" class="app-page" hidden>
+      <section class="settings-panel"><div class="recipe-toolbar"><h2>今天吃了</h2><button id="well-meal-add" class="primary">＋ 记录一餐</button></div><p class="money-note">按实际吃下的量记录，营养数值为估计值。</p><div id="nutrition-today"></div></section>
+      <section class="settings-panel"><h2>最近一周营养趋势</h2><label>查看指标<select id="nutrition-chart-metric"><option value="kcal">热量</option><option value="protein">蛋白质</option><option value="carbs">碳水</option><option value="fat">脂肪</option></select></label><div id="nutrition-chart"></div></section>
+      <section class="settings-panel"><h2>每日营养目标</h2><p id="goal-source" class="money-note"></p><form id="goals-form"><div id="goal-fields" class="well-grid"></div><button class="primary">保存目标</button></form></section>
+      <section class="settings-panel"><h2>每周营养报告</h2><div id="nutrition-week"></div></section>
+    </section>
+    <section id="page-health" class="app-page" hidden>
+      <section class="settings-panel"><h2>体重管理</h2><form id="profile-form"><div class="well-grid">
+        <label>身高（cm）<input id="profile-height" type="number" min="80" max="250" required></label>
+        <label>年龄<input id="profile-age" type="number" min="1" max="120"></label>
+        <label>性别<select id="profile-sex"><option value="">暂不填写</option><option value="female">女性</option><option value="male">男性</option></select></label>
+        <label>活动量<select id="profile-activity"><option value="">暂不填写</option><option value="1.2">久坐为主</option><option value="1.375">轻活动</option><option value="1.55">中等活动</option><option value="1.725">较多活动</option></select></label>
+        <label>体重目标（kg，可选）<input id="profile-target" type="number" min="1" max="500" step="any"></label>
+        <label>每日热量目标（可选）<input id="profile-kcal" type="number" min="1" step="any"></label>
+      </div><button class="primary">保存个人设置</button></form>
+      <div id="bmi-panel"></div><p id="maintenance-estimate" class="money-note"></p>
+      <form id="weight-form" class="well-inline"><label>记录日期<input id="weight-date" type="date" required></label><label>体重（kg）<input id="weight-value" type="number" min="1" max="500" step="any" required></label><button class="primary">记录体重</button></form>
+      <h3>每周平均体重</h3><div id="weight-chart"></div><div id="weight-history"></div></section>
+      <section class="settings-panel"><h2>运动管理</h2><p class="money-note">室内 · 瑜伽垫 · 初学者。按自己的舒适程度选择。</p><div id="exercise-guide"></div>
+        <form id="exercise-goal-form" class="well-inline"><label>每周次数目标<input id="exercise-goal" type="number" min="0" max="100" step="1"></label><button class="mini">保存目标</button></form>
+        <form id="exercise-form"><label>日期<input id="exercise-date" type="date" required></label><div id="exercise-options"></div>
+          <label>本次时长（分钟）<input id="exercise-minutes" type="number" min="1" max="1440" value="10" required></label>
+          <label class="check"><input id="exercise-done" type="checkbox" required> 已完成本次运动</label><button class="primary">保存运动记录</button></form>
+        <div id="exercise-summary"></div><div id="exercise-history"></div></section>
+    </section>
+    <section id="page-settings" class="app-page" aria-label="设置页" hidden>
+    <section class="settings-panel"><h2>语言</h2><label>界面语言<select id="language-select"><option value="zh-CN">简体中文</option><option value="en">英语</option></select></label></section>
+    <section class="settings-panel"><h2>外观设置</h2>
+      <div class="settings"><label class="theme-picker">页面主题 <select id="theme"><option value="green">淡绿</option><option value="purple">淡紫</option><option value="pink">淡粉</option><option value="cream">奶油</option><option value="blue">淡蓝</option><option value="dark">深色</option></select></label></div>
+      <div class="appearance-settings"><label class="background-picker">背景调色 <input id="background-color" type="color" aria-label="自定义当前主题背景色"></label><button id="background-reset" class="mini">恢复默认</button></div>
+      <label>新食材默认文字颜色<select id="default-food-color"></select></label><label>新食材默认字体<select id="default-food-font"><option value="kai">文楷</option><option value="hand">手写书法</option><option value="round">卡通圆体</option><option value="brush">志莽行书</option><option value="xiaowei">站酷小薇</option><option value="sans">简洁黑体</option></select></label>
+      <p class="money-note">默认外观只影响新添加的食材，已有贴纸保持原样。</p>
+    </section>
+    <section class="settings-panel"><h2>货币设置</h2><label>默认显示货币<select id="default-currency"></select></label></section>
+    <section class="settings-panel"><h2>搜索与 AI</h2>
+      <label>搜索引擎<select id="recipe-search"><option value="google">Google</option><option value="bing">必应</option><option value="baidu">百度</option></select></label>
+      <label>打开的 AI<select id="recipe-ai"><option value="chatgpt">ChatGPT</option><option value="doubao">豆包</option></select></label>
+    </section>
+    <section class="settings-panel"><h2>个人页面与隐私</h2>
+      <label class="check"><input id="health-visible" type="checkbox"> 显示健康管理页面</label>
+      <label class="check"><input id="weekly-sound" type="checkbox"> 每周报告播放轻柔提示音</label>
+      <label class="check"><input id="reward-enabled" type="checkbox"> 开启每日饮食奖励弹窗</label>
+      <label class="check"><input id="reward-sound" type="checkbox"> 奖励弹窗播放声音</label>
+      <label class="check"><input id="bmi-sound" type="checkbox"> 点击加油角色播放声音</label>
+      <p class="money-note">健康和营养记录仅保存在当前浏览器的个人区。隐藏页面不会删除数据，也不能防止同一浏览器的其他使用者查看。</p>
+      <div class="toolbar"><button id="private-export">导出个人备份</button><button id="private-import">导入个人备份</button><input id="private-file" type="file" accept=".json,application/json" hidden></div>
+    </section>
+    <section class="settings-panel"><h2>营养数据库与 AI</h2>
+      <p id="usda-server-status" class="money-note">USDA 服务状态尚未检查。</p>
+      <button id="usda-check" type="button" class="mini">检查 USDA 服务</button>
+      <p class="money-note">使用本地服务时，在服务进程的 USDA_API_KEY 环境变量中配置密钥。纯静态网页需要另行部署同源接口。</p>
+      <label>可选 AI 接口地址<input id="ai-nutrition-url" type="url" placeholder="未配置时使用本地规则"></label>
+      <button id="nutrition-config-save" class="mini">保存接口设置</button>
+      <p class="money-note">默认使用离线估算。只有主动查询时才发送食材名称和份量。接口格式见项目说明。</p>
+    </section>
+    <section class="settings-panel"><h2>声音与动画</h2><label class="check"><input id="sound-enabled" type="checkbox"> 开启声音</label><label>音量 <span id="volume-label"></span><input id="sound-volume" type="range" min="0" max="100" step="1"></label><label class="check"><input id="animations-enabled" type="checkbox"> 开启动画</label><label class="check"><input id="rating-effects" type="checkbox"> 开启评价特效</label></section>
+    <section class="backup"><h2>本地备份</h2><p>记录保存在当前浏览器里。换手机或清理浏览器前，请先导出。</p><div class="toolbar"><button id="export">导出备份</button><button id="import">导入备份</button><input id="file" type="file" accept=".json,application/json" hidden></div></section>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="rating-feedback" class="rating-feedback" role="status" hidden></div>
+    <canvas id="firework-canvas" class="firework-canvas" aria-hidden="true" hidden></canvas>
+  </main>
+  <nav class="bottom-nav" aria-label="页面导航"><button data-page="fridge" aria-current="page">▣ 冰箱</button><button data-page="money">￥ 花费</button><button data-page="eating">♨ 吃什么</button><button data-page="nutrition">营养记录</button><button data-page="health">健康管理</button><button data-page="settings">⚙ 设置</button></nav>
+  <dialog id="food-dialog"><form id="food-form"><h2 id="food-title">添加食材</h2>
+    <label>名称<input id="name" required maxlength="40" list="food-names" autocomplete="off" placeholder="例如 火锅牛肉卷"></label>
+<label>英文名称 / 检索名称（可修改）<input id="food-english" maxlength="100" placeholder="例如 All-purpose flour"></label>
+<label id="food-zh-field" hidden>中文翻译<input id="food-zh" maxlength="100" placeholder="可手动填写中文名称"></label>
+<button type="button" id="food-retranslate" class="mini">重新生成翻译</button>
+<p class="money-note">使用本地词典，未匹配的名称可手动填写，也可以留空。</p>
+    <label>营养分类<select id="food-nutrition-category"></select></label>
+    <label>食物评价<select id="food-rating"><option value="healthy">健康</option><option value="snack">零食</option><option value="none">不评价</option></select></label>
+    <datalist id="food-names"><option value="大米"><option value="盐"><option value="糖"><option value="油"><option value="牛奶"><option value="速食"></datalist>
+    <label>记录方式<select id="mode"><option value="quantity">数量</option><option value="level">满 / 一半 / 快没了</option></select></label>
+    <div id="quantity-field" class="pair"><label>数量<input id="quantity" type="number" min="0.01" step="any" value="1"></label><label>单位<select id="unit"><option>个</option><option>盒</option><option>袋</option><option>瓶</option><option>份</option><option>斤</option><option>克</option><option>罐</option><option>包</option><option>桶</option><option>把</option></select></label></div>
+    <label id="level-field" hidden>剩余程度<select id="level"><option>满</option><option>一半</option><option>快没了</option></select></label>
+    <label class="check"><input type="checkbox" id="long-term"> 标为长期</label>
+    <div class="optional"><label class="check"><input type="checkbox" id="use-price"> 记录价格</label><div id="price-field" class="pair" hidden><label>原价<input id="price" type="number" min="0" step="0.01"></label><label>币种<select id="currency"></select></label></div></div>
+    <div class="optional"><label class="check"><input type="checkbox" id="use-date"> 记录购买日期</label><label id="date-field" hidden>购买日期<input id="date" type="date"></label></div>
+    <label>放在哪里<select id="location"></select></label>
+    <fieldset id="expiry-fields"><legend>保质期与冷冻提醒</legend>
+      <label class="check"><input id="reminder-enabled" type="checkbox" checked> 开启提醒</label>
+      <label>食材类型<select id="food-kind"><option value="fresh">新鲜食材</option><option value="packaged">包装食品</option><option value="medicine">药片</option><option value="leftover">剩菜</option><option value="leftmeat">剩肉</option><option value="leftrice">剩米饭</option></select></label>
+      <label id="cooked-field" hidden>做好的日期<input id="cooked-date" type="date"></label>
+      <label id="ambient-field" hidden>常温环境<select id="ambient-kind"><option value="cool">阴凉处</option><option value="other">其他环境（手动填日期）</option></select></label>
+      <div id="shelf-field" hidden><label>建议保存天数<input id="shelf-days" type="number" min="0" max="3650" step="1"></label><button id="shelf-reset" type="button" class="mini">恢复表内天数</button><p class="money-note">修改后按食材名称和存放环境记住。</p></div>
+      <label id="expiry-date-field">到期日期<input id="expiry-date" type="date"></label><p id="expiry-help" class="money-note"></p>
+      <div id="freeze-fields" hidden><label>冷冻类别<select id="freeze-kind"><option value="auto">自动识别肉类 / 蔬菜</option><option value="meat">肉类</option><option value="vegetable">蔬菜</option><option value="other">其他（长期）</option></select></label>
+      <label>放入冷冻日期<input id="freeze-date" type="date"></label><label class="check"><input id="mute-frozen" type="checkbox"> 关闭这份食材的冷冻超时提醒</label></div>
+    </fieldset>
+    <button id="freeze-now" type="button" class="mini" hidden>一键移到冷冻</button>
+    <fieldset><legend>这份食材的外观</legend>
+      <label>文字颜色<select id="color"></select></label>
+      <label id="custom-field" hidden>自定义颜色<input id="custom-color" type="color" value="#a85e85"></label>
+      <div class="pair"><label>大小<select id="size"><option value="small">小</option><option value="normal" selected>适中</option><option value="large">大</option></select></label><label>粗细<select id="weight"><option value="normal">正常</option><option value="bold">加粗</option><option value="light">细体</option></select></label></div>
+      <label>字体<select id="font"><option value="kai">文楷</option><option value="hand">手写书法</option><option value="round">卡通圆体</option><option value="brush">志莽行书</option><option value="xiaowei">站酷小薇</option><option value="sans">简洁黑体</option></select></label>
+      <div id="preview" class="preview">食材贴纸预览</div>
+    </fieldset>
+    <div class="actions"><button type="button" id="food-cancel">取消</button><button class="primary" type="submit">保存</button></div>
+  </form></dialog>
+  <dialog id="cabinet-dialog"><form id="cabinet-form"><h2 id="cabinet-title">添加外置柜子</h2><label>柜子名称<input id="cabinet-name" required maxlength="30"></label><label>英文翻译<input id="cabinet-en" maxlength="60"></label><label id="cabinet-zh-field" hidden>中文翻译<input id="cabinet-zh" maxlength="60"></label><button type="button" id="cabinet-retranslate" class="mini">重新生成翻译</button><div class="actions"><button type="button" id="cabinet-cancel">取消</button><button class="primary">保存</button></div></form></dialog>
+  <dialog id="discard-dialog"><h2>这份食材去了哪里？</h2><p id="discard-name"></p><div class="actions"><button id="discard-cancel">取消</button><button id="ate">吃完了</button><button id="wasted">扔掉了</button></div></dialog>
+  <dialog id="import-dialog"><h2>导入备份</h2><p>导入会替换当前冰箱记录。建议先导出当前备份。</p><div class="actions"><button id="import-cancel">取消</button><button class="primary" id="import-confirm">确认替换</button></div></dialog>
+  <dialog id="rate-dialog"><form id="rate-form"><h2>确认币种与汇率</h2><p id="rate-description"></p><label>原币种<select id="rate-currency"></select></label><label>汇率参考日期<input id="rate-date" type="date" required></label><p>可查询公开汇率，或手动填写每 1 单位原币可兑换的金额。</p><div id="manual-rates"></div><div class="actions"><button type="button" id="rate-cancel">取消</button><button type="button" id="rate-fetch">查询汇率</button><button class="primary" type="submit">保存</button></div><p id="rate-message" role="status"></p></form></dialog>
+  <dialog id="opening-alert"><h2>要赶紧吃啦</h2><p id="opening-text"></p><p class="money-note">提醒仅供参考，请以食物实际状态为准。</p><div class="actions"><button id="opening-close" class="primary">知道啦</button></div></dialog>
+  <dialog id="expense-dialog"><form id="expense-form"><h2>编辑花费</h2><label>名称<input id="expense-name" required maxlength="40"></label><label>原价<input id="expense-price" type="number" min="0" step="0.01" required></label><label>原币种<select id="expense-currency" required></select></label><label>购买日期（可留空）<input id="expense-date" type="date"></label><p class="money-note">这里只修改花费明细，冰箱里的食材不变。</p><div class="actions"><button type="button" id="expense-cancel">取消</button><button class="primary">保存</button></div></form></dialog>
+  <dialog id="expense-english-dialog"><form id="expense-english-form"><h2>编辑英文名称</h2><p id="expense-english-original" data-i18n-ignore></p><label>英文名称<input id="expense-english" maxlength="100"></label><p class="money-note">只修改英文名称，价格、日期和数量保持不变。冰箱中仍存在的食材会同步名称。</p><div class="actions"><button type="button" id="expense-english-cancel">取消</button><button class="primary">保存</button></div></form></dialog>
+  <dialog id="expense-delete-dialog"><h2>删除花费明细？</h2><p id="expense-delete-text"></p><p>只删除花费明细，冰箱里的食材不变。</p><div class="actions"><button id="expense-delete-cancel">取消</button><button id="expense-delete-confirm" class="primary">确认删除</button></div></dialog>
+  <dialog id="wood-dialog"><form id="wood-form"><h2>木柜外观</h2><label>木纹颜色<select id="wood-color"><option value="light">浅木</option><option value="walnut">胡桃木</option><option value="charcoal">深灰木</option><option value="bluegray">蓝灰木</option></select></label><label>木纹样式<select id="wood-grain"><option value="horizontal">横纹</option><option value="vertical">竖纹</option><option value="diagonal">斜纹</option><option value="plank">拼木</option></select></label><div id="wood-preview" class="wood-sample">木纹预览</div><div class="actions"><button type="button" id="wood-cancel">取消</button><button class="primary">保存外观</button></div></form></dialog>
+  <dialog id="recipe-dialog"><form id="recipe-form">
+    <h2>编辑食谱</h2><label>整段粘贴食谱<textarea id="recipe-paste" rows="4" placeholder="粘贴标题、材料和步骤"></textarea></label>
+    <button id="recipe-parse" type="button" class="mini">识别并填入下方</button><p id="parse-message" class="money-note" role="status"></p>
+    <label>标题<input id="recipe-title" required maxlength="80"></label>
+    <label>菜谱介绍<textarea id="recipe-intro" rows="2"></textarea></label>
+    <label>材料及用量（每行一样，可直接修改）<textarea id="recipe-materials" rows="6" required></textarea></label>
+    <details><summary>材料翻译、备注与营养分类（可选调整）</summary><div id="recipe-meta"></div></details>
+    <div class="recipe-edit-tools"><button type="button" data-material-action="merge" class="mini">合并相邻行</button><button type="button" data-material-action="split" class="mini">在光标处拆分</button><button type="button" data-material-action="delete" class="mini">删除当前行</button><button type="button" id="material-to-step" class="mini">移到步骤</button></div>
+    <label>步骤（每行一步）<textarea id="recipe-steps" rows="7" required></textarea></label>
+    <div class="recipe-edit-tools"><button type="button" id="step-star" class="mini">★重点</button><button type="button" id="step-to-material" class="mini">移到材料</button></div>
+    <p id="line-message" class="money-note" role="status">先点进对应行，再使用按钮。</p>
+    <label>备注和安全提示<textarea id="recipe-notes" rows="3"></textarea></label>
+    <details id="recipe-preset-editor" hidden><summary>英文菜谱版本</summary>
+      <label>英文标题<input id="preset-title"></label>
+      <label>英文材料（每行一样）<textarea id="preset-materials" rows="7"></textarea></label>
+      <label>英文步骤（每行一步）<textarea id="preset-steps" rows="6"></textarea></label>
+    </details>
+    <details id="recipe-translation-details"><summary>内容翻译与手动修改</summary>
+      <p class="money-note">使用本地词典和常用短语。未匹配的内容可手动翻译，留空也能保存。</p>
+      <div id="recipe-translations"></div><button type="button" id="recipe-retranslate" class="mini">重新生成翻译</button>
+    </details>
+    <div class="pair"><label>正文颜色<input id="recipe-color" type="color" value="#30343b"></label>
+    <label>正文字体<select id="recipe-font"><option value="kai">文楷</option><option value="hand">手写</option><option value="round">圆体</option><option value="brush">行书</option><option value="xiaowei">小薇</option><option value="sans">黑体</option></select></label></div>
+    <div class="actions"><button type="button" id="recipe-cancel">取消</button><button class="primary">保存食谱</button></div>
+  </form></dialog>
+  <dialog id="recipe-delete-dialog"><h2>删除食谱？</h2><p id="recipe-delete-name"></p><div class="actions"><button id="recipe-delete-cancel">取消</button><button id="recipe-delete-confirm" class="primary">确认删除</button></div></dialog>
+  <dialog id="ai-copy-dialog"><h2>手动复制提问</h2><textarea id="ai-copy-text" rows="5" readonly></textarea><div class="actions"><a id="ai-open-link" target="_blank" rel="noopener noreferrer">打开 AI</a><button id="ai-copy-close">关闭</button></div></dialog>
+  <dialog id="meal-dialog"><form id="meal-form"><h2>记录今天吃了</h2>
+    <label>餐次<select id="meal-type"><option>早</option><option>中</option><option>晚</option><option>加餐</option></select></label>
+    <label>菜名<input id="meal-name" required maxlength="80"></label>
+    <label>食谱（可选）<select id="meal-recipe"></select></label>
+    <label>吃了几份<input id="meal-servings" type="number" min="0.01" step="any" value="1" required></label>
+    <p class="money-note">填写实际吃下的食材克数。食谱带入的是整份配方，请按实际用量修改。</p>
+    <div id="meal-items"></div><button id="meal-add-item" type="button" class="mini">＋ 添加食材</button>
+    <p id="meal-estimate" role="status"></p>
+    <label class="check"><input id="meal-manual" type="checkbox"> 手动修改总热量</label>
+    <div id="meal-manual-field" hidden><label>总热量估计值（kcal）<input id="meal-kcal" type="number" min="0" step="any"></label><label>每份估计值（kcal）<input id="meal-serving-kcal" type="number" min="0" step="any"></label></div>
+    <p id="meal-message" class="money-note" role="status"></p>
+    <div class="actions"><button type="button" id="meal-cancel">取消</button><button class="primary">检查并确认</button></div>
+  </form></dialog>
+  <dialog id="meal-confirm-dialog"><h2>确认用餐记录</h2><p id="meal-confirm-text"></p><div id="meal-deductions"></div>
+    <p class="money-note">确认后才会扣减以上冰箱食材。</p><div class="actions"><button id="meal-back">返回修改</button><button id="meal-confirm" class="primary">确认记录并扣减</button></div></dialog>
+  <dialog id="nutrient-dialog"><form id="nutrient-form"><h2>菜谱营养估算</h2>
+    <p class="money-note">重量和营养数据均可修改。离线规则提供粗略估算，模糊份量置信度较低。</p>
+    <label>整道菜预计份数<input id="nutrient-servings" type="number" min="0.01" step="any"></label>
+    <label class="check"><input id="servings-default" type="checkbox"> 将此份数记为我的默认份数</label>
+    <div class="recipe-edit-tools"><button type="button" id="nutrient-local" class="mini">本地估算</button><button type="button" id="nutrient-usda" class="mini">查询 USDA</button><button type="button" id="nutrient-ai" class="mini">调用已配置 AI</button></div>
+    <p id="nutrient-message" class="money-note" role="status"></p><div id="nutrient-items"></div><p id="nutrient-total"></p>
+    <div class="actions"><button type="button" id="nutrient-cancel">取消</button><button class="primary">保存营养数据</button></div>
+  </form></dialog>
+  <dialog id="well-meal-dialog"><form id="well-meal-form"><h2>记录今天吃了</h2>
+    <label>用餐日期<input id="well-meal-date" type="date" required></label>
+    <label>餐次<select id="well-meal-type"><option>早</option><option>中</option><option>晚</option><option>加餐</option></select></label>
+    <label>选择食谱<select id="well-meal-recipe"></select></label><label>食物名称<input id="well-meal-name" required></label>
+    <label>英文名称<input id="well-meal-english"></label>
+    <label>摄入方式<select id="well-meal-mode"><option value="servings">按份数</option><option value="percent">按整道菜比例</option><option value="manual">手动记录</option></select></label>
+    <label id="well-amount-label">吃了几份<input id="well-amount" type="number" min="0.01" step="any" value="1"></label>
+    <label class="check"><input id="well-edit-nutrients" type="checkbox"> 修改本餐实际营养估计值</label>
+    <div id="well-food-classification"><label>食物营养分类<select id="well-food-category"></select></label>
+      <label>实际吃下的重量 g（可选）<input id="well-food-grams" type="number" min="0" step="any"></label></div>
+    <button type="button" id="well-estimate-link" class="mini">为所选食谱估算营养</button>
+    <div id="well-manual-fields" class="well-grid"></div><p id="well-meal-preview" class="money-note"></p>
+    <h3>确认使用的冰箱食材</h3><div id="well-deductions"></div>
+    <div class="actions"><button type="button" id="well-meal-cancel">取消</button><button class="primary">检查记录</button></div>
+  </form></dialog>
+  <dialog id="meal-edit-dialog"><form id="meal-edit-form"><h2>编辑饮食记录</h2>
+    <label>食物名称<input id="meal-edit-name" required></label>
+    <label>英文名称<input id="meal-edit-english"></label>
+    <label>餐次<select id="meal-edit-type"><option value="早">早</option><option value="中">中</option><option value="晚">晚</option><option value="加餐">加餐</option></select></label>
+    <div class="pair"><label>食用数量<input id="meal-edit-amount" type="number" min="0.01" step="any"></label>
+    <label>份量单位<select id="meal-edit-unit"><option value="份">份</option><option value="克">克</option><option value="比例">比例</option><option value="其他">其他</option></select></label></div>
+    <p class="money-note">同单位且原数量已知时，调整数量会按比例更新营养值，也可以直接修改下方数值。</p>
+    <div id="meal-edit-nutrients" class="well-grid"></div><p id="meal-edit-message" role="status"></p>
+    <div class="actions"><button type="button" id="meal-edit-cancel">取消</button><button class="primary">保存</button></div>
+  </form></dialog>
+  <dialog id="well-confirm-dialog"><h2>确认本餐</h2><p id="well-confirm-text"></p><div id="well-confirm-deductions"></div>
+    <div class="actions"><button id="well-back">返回修改</button><button id="well-confirm" class="primary">确认记录并扣减</button></div></dialog>
+  <dialog id="weekly-dialog"><h2>上周营养报告</h2><div id="weekly-content"></div><div class="actions"><button id="weekly-play">播放轻柔提示音</button><button id="weekly-close" class="primary">知道啦</button></div></dialog>
+  <dialog id="reward-dialog"><div class="reward-stars" aria-hidden="true">✧ ✿ ✧</div><h2>昨天的饮食记录完成啦！</h2><p>继续保持自己的节奏，规律记录很棒哦。</p><div class="actions"><button id="reward-close" class="primary">开心收下</button></div></dialog>
+  <script src="content-translation.js?v=27"></script>
+  <script src="money.js?v=27"></script>
+  <script src="appearance.js?v=27"></script>
+  <script src="stage2.js?v=27"></script>
+  <script src="feedback.js?v=27"></script>
+  <script src="recipes.js?v=27"></script>
+  <script src="nutrition-tools.js?v=27"></script>
+  <script src="recipe-nutrition.js?v=27"></script>
+  <script src="wellness.js?v=27"></script>
+  <script src="language.js?v=27"></script>
+  <script src="app.js?v=27"></script>
+</body>
+</html>
