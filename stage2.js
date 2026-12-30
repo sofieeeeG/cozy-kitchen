@@ -214,10 +214,10 @@ function setupStage2(){
   document.addEventListener?.("visibilitychange",refreshDay);
 }
 function showPage(page,scroll=true){
-  if(!["fridge","money","eating","nutrition","health","settings"].includes(page))return;
+  if(!["fridge","money","eating","nutrition","health","friends","settings"].includes(page))return;
   if(page==="health"&&privateData.preferences.healthVisible===false)return;
   activePage=page;
-  for(const p of ["fridge","money","eating","nutrition","health","settings"])$("page-"+p).hidden=p!==page;
+  for(const p of ["fridge","money","eating","nutrition","health","friends","settings"])$("page-"+p).hidden=p!==page;
   for(const b of document.querySelectorAll("[data-page]")){
     if(b.dataset.page===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   }
@@ -227,4 +227,5 @@ function showPage(page,scroll=true){
   if(page==="eating")renderRecipes();
   if(page==="nutrition"){renderNutritionPage();showDailyReward();}
   if(page==="health")renderHealthPage();
+  if(page==="friends"&&typeof renderFriendsPage==="function")renderFriendsPage();
 }

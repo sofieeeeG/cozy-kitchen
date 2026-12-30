@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="stage2.css">
   <link rel="stylesheet" href="recipes.css">
   <link rel="stylesheet" href="wellness.css">
+  <link rel="stylesheet" href="friends.css">
   <title>我的小冰箱</title>
 </head>
 <body>
@@ -86,7 +87,17 @@
           <label class="check"><input id="exercise-done" type="checkbox" required> 已完成本次运动</label><button class="primary">保存运动记录</button></form>
         <div id="exercise-summary"></div><div id="exercise-history"></div></section>
     </section>
+    <section id="page-friends" class="app-page" hidden>
+      <div class="settings-panel"><h2>好友厨房</h2><p class="money-note">美食、小日常，还有远方的朋友。</p></div>
+      <p id="friends-status" role="status" aria-live="polite"></p>
+      <div id="friends-content"></div>
+    </section>
     <section id="page-settings" class="app-page" aria-label="设置页" hidden>
+    <section class="settings-panel"><h2>好友分享与隐私</h2>
+      <p class="money-note">默认不分享。开启后仅上传食物名称、外观和摆放位置，药片不会上传。</p>
+      <div id="friend-sharing-settings"></div>
+      <p id="friend-settings-status" role="status" aria-live="polite"></p>
+    </section>
     <section class="settings-panel" id="pwa-settings"><h2>添加到主屏幕</h2>
       <p class="money-note">在手机上像应用一样打开 Cozy Kitchen。</p>
       <button type="button" id="pwa-install" class="primary" hidden>安装应用</button>
@@ -128,7 +139,7 @@
     <div id="rating-feedback" class="rating-feedback" role="status" hidden></div>
     <canvas id="firework-canvas" class="firework-canvas" aria-hidden="true" hidden></canvas>
   </main>
-  <nav class="bottom-nav" aria-label="页面导航"><button data-page="fridge" aria-current="page">▣ 冰箱</button><button data-page="money">￥ 花费</button><button data-page="eating">♨ 吃什么</button><button data-page="nutrition">营养记录</button><button data-page="health">健康管理</button><button data-page="settings">⚙ 设置</button></nav>
+  <nav class="bottom-nav" aria-label="页面导航"><button data-page="fridge" aria-current="page">▣ 冰箱</button><button data-page="money">￥ 花费</button><button data-page="eating">♨ 吃什么</button><button data-page="nutrition">营养记录</button><button data-page="health">健康管理</button><button data-page="friends">好友</button><button data-page="settings">⚙ 设置</button></nav>
   <dialog id="food-dialog"><form id="food-form"><h2 id="food-title">添加食材</h2>
     <label>名称<input id="name" required maxlength="40" list="food-names" autocomplete="off" placeholder="例如 火锅牛肉卷"></label>
 <label>英文名称 / 检索名称（可修改）<input id="food-english" maxlength="100" placeholder="例如 All-purpose flour"></label>
@@ -253,17 +264,19 @@
     <div class="actions"><button id="well-back">返回修改</button><button id="well-confirm" class="primary">确认记录并扣减</button></div></dialog>
   <dialog id="weekly-dialog"><h2>上周营养报告</h2><div id="weekly-content"></div><div class="actions"><button id="weekly-play">播放轻柔提示音</button><button id="weekly-close" class="primary">知道啦</button></div></dialog>
   <dialog id="reward-dialog"><div class="reward-stars" aria-hidden="true">✧ ✿ ✧</div><h2>昨天的饮食记录完成啦！</h2><p>继续保持自己的节奏，规律记录很棒哦。</p><div class="actions"><button id="reward-close" class="primary">开心收下</button></div></dialog>
-  <script src="content-translation.js?v=28"></script>
-  <script src="money.js?v=28"></script>
-  <script src="appearance.js?v=28"></script>
-  <script src="stage2.js?v=28"></script>
-  <script src="feedback.js?v=28"></script>
-  <script src="recipes.js?v=28"></script>
-  <script src="nutrition-tools.js?v=28"></script>
-  <script src="recipe-nutrition.js?v=28"></script>
-  <script src="wellness.js?v=28"></script>
-  <script src="language.js?v=28"></script>
-  <script src="pwa.js?v=28"></script>
-  <script src="app.js?v=28"></script>
+  <script src="content-translation.js?v=29"></script>
+  <script src="money.js?v=29"></script>
+  <script src="appearance.js?v=29"></script>
+  <script src="stage2.js?v=29"></script>
+  <script src="feedback.js?v=29"></script>
+  <script src="recipes.js?v=29"></script>
+  <script src="nutrition-tools.js?v=29"></script>
+  <script src="recipe-nutrition.js?v=29"></script>
+  <script src="wellness.js?v=29"></script>
+  <script src="language.js?v=29"></script>
+  <script src="pwa.js?v=29"></script>
+  <script src="app.js?v=29"></script>
+  <script src="supabase-config.js?v=29"></script>
+  <script src="friends.js?v=29"></script>
 </body>
 </html>

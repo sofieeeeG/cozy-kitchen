@@ -1,6 +1,74 @@
 "use strict";
 // 固定界面文案集中维护。用户录入的文本节点通过 data-i18n-ignore 保留原文。
 const uiDictionary=new Map(`
+好友⇢Friends
+好友厨房⇢Friends’ kitchens
+美食、小日常，还有远方的朋友。⇢Good food, little moments, faraway friends.
+好友分享与隐私⇢Friend sharing and privacy
+默认不分享。开启后仅上传食物名称、外观和摆放位置，药片不会上传。⇢Sharing is off by default. Only food names, appearance and placement are uploaded. Medicines are excluded.
+好友服务尚未配置。⇢Friend services have not been configured yet.
+请先在好友页面登录。⇢Sign in on the Friends page first.
+当前账号已开放好友分享。⇢Your account is sharing its fridge with friends.
+当前账号未开放好友分享。⇢Your account is not sharing its fridge.
+分享此设备的冰箱⇢Share this device’s fridge
+将当前设备的食物名称和摆放位置分享给已接受的好友？这会替换账号已有的分享内容。⇢Share this device’s food names and placement with accepted friends? This replaces the account’s existing shared snapshot.
+立即同步冰箱⇢Sync fridge now
+冰箱已同步。⇢Fridge synced.
+冰箱同步失败，请在设置中重试。⇢Fridge sync failed. Please retry in Settings.
+关闭好友分享⇢Stop sharing
+关闭分享后，好友将无法查看你的冰箱。继续吗？⇢Friends will no longer be able to view your fridge. Continue?
+登录或注册⇢Sign in or register
+登录仅用于好友功能，本地厨房无需账号。⇢An account is only needed for friends. Your local kitchen works without one.
+邮箱⇢Email
+密码⇢Password
+登录⇢Sign in
+注册账号⇢Create account
+请检查邮箱并点击确认链接，然后返回登录。⇢Check your email for the confirmation link, then return to sign in.
+我的好友资料⇢My friend profile
+好友 ID 可发给朋友，用于发送好友申请。⇢Share your friend ID so friends can send you a request.
+昵称⇢Nickname
+头像⇢Avatar
+保存资料⇢Save profile
+资料已保存。⇢Profile saved.
+退出登录⇢Sign out
+添加好友⇢Add a friend
+好友 ID⇢Friend ID
+发送申请⇢Send request
+搜索好友⇢Find friend
+未找到这个好友 ID。⇢No user found with that friend ID.
+刷新好友列表⇢Refresh friends
+好友申请已发送。⇢Friend request sent.
+重试⇢Retry
+好友申请⇢Friend requests
+暂无好友申请。⇢No friend requests.
+接受⇢Accept
+拒绝⇢Decline
+等待对方确认⇢Awaiting confirmation
+我的好友⇢My friends
+还没有好友。⇢No friends yet.
+来看看好友分享的冰箱。⇢A little peek into their fridge.
+访问冰箱⇢Visit Fridge
+删除好友⇢Remove friend
+确定删除这位好友吗？⇢Remove this friend?
+我的小纸条⇢My little notes
+查看我的小纸条⇢View my little notes
+返回好友列表⇢Back to friends
+返回自己的冰箱⇢Back to my fridge
+只读访问 · 仅展示主人主动分享的内容。⇢Read-only view · Only content shared by the owner is shown.
+这位好友尚未开放冰箱分享。⇢This friend has not shared their fridge.
+小纸条⇢Little Notes
+编辑⇢Edit
+保存⇢Save
+取消⇢Cancel
+删除⇢Delete
+确定删除这张小纸条吗？⇢Delete this little note?
+写一张小纸条⇢Write a little note
+贴上小纸条⇢Post note
+连接好友服务失败，请检查网络后重试。本地功能仍可使用。⇢Could not connect to friends. Check your connection and retry. Local features still work.
+登录已失效，请重新登录。⇢Your session expired. Please sign in again.
+登录或注册失败，请检查邮箱、密码和邮件确认状态。⇢Sign-in or registration failed. Check your email, password and confirmation status.
+申请已存在，请刷新好友列表。⇢This request already exists. Refresh your friends list.
+操作未完成，请检查权限或稍后重试。⇢The action could not be completed. Check permissions or try again later.
 添加到主屏幕⇢Add to Home Screen
 在手机上像应用一样打开 Cozy Kitchen。⇢Open Cozy Kitchen like an app on your phone.
 安装应用⇢Install app

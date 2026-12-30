@@ -12,7 +12,19 @@ Cozy Kitchen is a small personal project I started for fun, learning, and keepin
 
 ## Project status
 
-This milestone covers the fridge, spending, recipes, nutrition and optional health management. The interface supports Simplified Chinese and English. I’m still trying it out and refining it. Sharing features are planned for phase four.
+The fridge, spending, recipes, nutrition and optional health management work locally in Simplified Chinese and English. Phase four adds optional friends and kitchen sharing using Supabase. The local kitchen remains available without an account.
+
+## Phase four · Friends & Kitchen Sharing
+
+Friends can exchange requests by ID, visit read-only shared fridge snapshots and leave Little Notes. Sharing is off by default. Only selected food names, appearance and placement are sent; medicine, prices, spending, nutrition and health records stay local. Database row-level security and restricted functions enforce access.
+
+The hosted service needs a free Supabase project before friends can register. Follow the step-by-step [Chinese setup guide](第四阶段配置指南.md) to run `supabase/phase4.sql`, configure email authentication and fill in the public project URL and publishable key in `supabase-config.js`. Never commit a secret or service-role key.
+
+The app publishes a one-way snapshot from the explicitly linked browser. A second device must confirm replacement of the shared snapshot. This release does not sync the full local kitchen or private records across devices. Signing out leaves sharing enabled until you turn it off in Settings.
+
+Supabase’s built-in email delivery is restricted and rate-limited. Configure suitable SMTP for real users. Regional connectivity varies, especially in mainland China. Test from each friend’s network. GitHub Pages remains the static host.
+
+The PostgreSQL permission checks in `supabase/permission-tests.mjs` can be run with `@electric-sql/pglite` installed in a development environment. They use simulated auth roles and do not replace testing a configured Supabase project.
 
 ## Deploy with GitHub Pages
 

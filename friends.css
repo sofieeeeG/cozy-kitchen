@@ -1,0 +1,20 @@
+.friend-panel form{display:grid;gap:10px}
+.friend-card,.friend-note{border:1.5px solid var(--line);border-radius:16px;background:var(--field);color:var(--ink);padding:12px;margin:10px 0;box-shadow:0 3px 0 var(--shadow)}
+.friend-card h3{margin:0 0 5px}
+.friend-card button,.friend-note button{margin:4px 5px 0 0}
+.friend-note{background:var(--highlight);overflow-wrap:anywhere;transform:rotate(-.3deg)}
+.friend-note:nth-child(even){transform:rotate(.3deg)}
+.friend-note time{display:block}
+.friend-note-body{white-space:pre-wrap}
+.friend-preview,.friend-code{overflow-wrap:anywhere}
+.friend-code{display:block;letter-spacing:.12em;margin:8px 0}
+.friend-readonly{pointer-events:none}
+.friend-readonly .section h3{margin:0 0 8px}
+#friends-status:empty,#friend-settings-status:empty{display:none}
+@media(max-width:649px){
+  body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+  .bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:650px){
+  .bottom-nav{grid-template-columns:repeat(7,minmax(0,1fr))}
+}

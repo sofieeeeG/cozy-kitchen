@@ -18,7 +18,7 @@ let state=initial(),editingFood=null,editingCabinet=null,discarding=null,pending
 function el(tag,cls="",txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
 function userEl(tag,cls,txt){const n=el(tag,cls,txt);n.dataset.i18nIgnore="";return n;}
 function notify(msg){$("status").textContent=msg;}
-function save(){try{if(Array.isArray(state.recipes))state.defaultRecipeSet=2;localStorage.setItem(KEY,JSON.stringify(state));notify("已保存在此浏览器。");}catch{notify("保存失败，请先导出备份。");}render();}
+function save(){try{if(Array.isArray(state.recipes))state.defaultRecipeSet=2;localStorage.setItem(KEY,JSON.stringify(state));notify("已保存在此浏览器。");if(typeof queueFriendSync==="function")queueFriendSync();}catch{notify("保存失败，请先导出备份。");}render();}
 function levelFood(name){return ["盐","糖","油","牛奶"].includes(name.trim());}
 function migrate(data){
   if(data?.version!==1)return data;
