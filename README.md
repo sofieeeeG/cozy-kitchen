@@ -65,6 +65,10 @@ See [第二阶段测试指南.md](第二阶段测试指南.md) for the step-by-s
 
 Once hosted over HTTPS, open the site in your phone browser. On iPhone, use Safari's Share menu and Add to Home Screen. On Android, look for Install app or Add to Home screen in the browser menu. Availability depends on the browser.
 
+Settings also includes an install button when the browser offers an installation prompt. The installed app opens in standalone mode with a custom fridge icon. The service worker caches the app shell for offline visits after the first successful load. Online-only features still need a connection. Home-screen installation does not sync data between devices.
+
+The 192 px, 512 px, maskable and Apple touch icons can be regenerated on Windows with `./make-icons.ps1`.
+
 ## Publishing
 
 GitHub Pages can host the static interface. USDA lookup additionally needs a same-origin server-side adapter. GitHub Pages cannot run Python or store a secret for the browser. Local estimates and manual editing work without the adapter.

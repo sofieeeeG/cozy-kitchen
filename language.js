@@ -1,6 +1,10 @@
 "use strict";
 // 固定界面文案集中维护。用户录入的文本节点通过 data-i18n-ignore 保留原文。
 const uiDictionary=new Map(`
+添加到主屏幕⇢Add to Home Screen
+在手机上像应用一样打开 Cozy Kitchen。⇢Open Cozy Kitchen like an app on your phone.
+安装应用⇢Install app
+iPhone 和 iPad 请在 Safari 中点分享，再选择添加到主屏幕。Android 请在浏览器菜单中选择安装应用或添加到主屏幕。⇢On iPhone or iPad, tap Share in Safari, then Add to Home Screen. On Android, choose Install app or Add to Home screen from the browser menu.
 我的小冰箱⇢My Little Fridge
 温柔厨房⇢Cozy Kitchen
 惬意小厨⇢Cozy Kitchen

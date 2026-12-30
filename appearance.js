@@ -31,6 +31,8 @@ function applyAppearance(){
   const root=document.documentElement,custom=appearancePrefs.backgrounds[state.theme];
   const bg=validHex(custom)?custom:defaultBackgrounds[state.theme];
   root.style.setProperty("--bg",bg);
+  const themeMeta=document.querySelector('meta[name="theme-color"]');
+  if(themeMeta)themeMeta.content=bg;
   root.style.setProperty("--page-ink",luminance(bg)<.32?"#f5f2ec":"#30343b");
   $("background-color").value=bg;
 }
