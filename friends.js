@@ -5,7 +5,7 @@ const FRIEND_BINDING="cozy-friends-device-v1";
 const FRIEND_DIRTY="cozy-friends-pending-v1";
 const friendAvatars=["🌱","🍓","🍋","🍄","🐱","🐰","🐻","🌷"];
 let friendSession=null,friendProfile=null,friendSharing=false,friendView=null;
-let friendRefresh=null,friendLoad=0,friendSyncTimer=null,friendSyncChain=Promise.resolve();
+let friendRefresh=null,friendLoad=0,friendUpdatedAt=null;
 const cloudUrl=typeof COZY_SUPABASE!=="undefined"?String(COZY_SUPABASE.url||"").replace(/\/$/,""):"";
 const cloudKey=typeof COZY_SUPABASE!=="undefined"?String(COZY_SUPABASE.publishableKey||""):"";
 function publicCloudConfig(){
@@ -89,26 +89,8 @@ function friendSnapshot(){
       size:f.size,weight:f.weight,font:f.font}));
   return {version:1,locations,foods};
 }
-function queueFriendSync(){
-  if(!friendSession?.user?.id||friendRead(FRIEND_BINDING)!==friendSession.user.id)return;
-  friendStore(FRIEND_DIRTY,{owner:friendSession.user.id,revision:uid()});
-  if(friendSharing)scheduleFriendSync();
-}
-function scheduleFriendSync(){
-  clearTimeout(friendSyncTimer);
-  friendSyncTimer=setTimeout(()=>{
-    const id=friendSession?.user?.id,pending=friendRead(FRIEND_DIRTY);
-    friendSyncChain=friendSyncChain.catch(()=>{}).then(async()=>{
-      if(!id||pending?.owner!==id||friendSession?.user?.id!==id||!friendSharing||friendRead(FRIEND_BINDING)!==id)return;
-      try{
-        await friendRpc("ck_share_save",{p_snapshot:friendSnapshot(),p_enable:false});
-        if(friendRead(FRIEND_DIRTY)?.revision===pending.revision)friendStore(FRIEND_DIRTY,null);
-      }catch{friendMessage("冰箱同步失败，请在设置中重试。");}
-    });
-  },700);
-}
 function clearFriendLogin(){
-  clearTimeout(friendSyncTimer);friendSession=null;friendProfile=null;friendSharing=false;friendView=null;friendLoad++;
+  friendSession=null;friendProfile=null;friendSharing=false;friendUpdatedAt=null;friendView=null;friendLoad++;
   friendStore(FRIEND_SESSION,null);
 }
 async function loadFriendAccount(){
@@ -116,8 +98,9 @@ async function loadFriendAccount(){
   const rows=await friendQuery("ck_profiles",{select:"id,friend_code,nickname,avatar",id:"eq."+friendSession.user.id});
   if(!rows?.length)throw Error("request");
   friendProfile=rows[0];
-  const shared=await friendQuery("ck_fridges",{select:"owner",owner:"eq."+friendProfile.id});
+  const shared=await friendQuery("ck_fridges",{select:"owner,updated_at",owner:"eq."+friendProfile.id});
   friendSharing=!!shared.length;
+  friendUpdatedAt=shared[0]?.updated_at||null;
   if(!friendSharing&&friendRead(FRIEND_BINDING)===friendProfile.id)friendStore(FRIEND_BINDING,null);
   renderFriendSettings();
 }
@@ -127,19 +110,22 @@ function renderFriendSettings(){
   if(!publicCloudConfig()){root.append(friendNode("p","money-note","好友服务尚未配置。"));return;}
   if(!friendSession||!friendProfile){root.append(friendNode("p","money-note","请先在好友页面登录。"));return;}
   root.append(friendNode("p","money-note",friendSharing?"当前账号已开放好友分享。":"当前账号未开放好友分享。"));
+  if(friendSharing&&friendUpdatedAt)root.append(friendNode("p","money-note",
+    (typeof translateUi==="function"&&uiLanguage==="en"?"Last successful sync: ":"上次成功同步：")+new Date(friendUpdatedAt).toLocaleString(uiLanguage)));
   if(!friendSharing||friendRead(FRIEND_BINDING)!==friendProfile.id){
     root.append(friendButton("分享此设备的冰箱",async()=>{
       if(!confirm(friendText("将当前设备的食物名称和摆放位置分享给已接受的好友？这会替换账号已有的分享内容。")))return;
       await friendRpc("ck_share_save",{p_snapshot:friendSnapshot(),p_enable:true});
-      friendStore(FRIEND_BINDING,friendProfile.id);friendStore(FRIEND_DIRTY,null);friendSharing=true;renderFriendSettings();
+      friendStore(FRIEND_BINDING,friendProfile.id);friendStore(FRIEND_DIRTY,null);friendSharing=true;
+      await loadFriendAccount();renderFriendSettings();
     },"primary"));
   }else root.append(friendButton("立即同步冰箱",async()=>{
-    await friendRpc("ck_share_save",{p_snapshot:friendSnapshot(),p_enable:false});friendStore(FRIEND_DIRTY,null);friendMessage("冰箱已同步。");
+    await friendRpc("ck_share_save",{p_snapshot:friendSnapshot(),p_enable:false});friendStore(FRIEND_DIRTY,null);
+    await loadFriendAccount();friendMessage("冰箱已同步。");
   }));
   if(friendSharing)root.append(friendButton("关闭好友分享",async()=>{
     if(!confirm(friendText("关闭分享后，好友将无法查看你的冰箱。继续吗？")))return;
-    clearTimeout(friendSyncTimer);friendSharing=false;
-    await friendSyncChain.catch(()=>{});
+    friendSharing=false;
     try{await friendRpc("ck_share_stop");friendStore(FRIEND_BINDING,null);friendStore(FRIEND_DIRTY,null);}
     finally{await loadFriendAccount();}
   }));
@@ -349,11 +335,10 @@ async function setupFriends(){
     if(saved?.project===cloudUrl&&saved?.access_token&&saved?.refresh_token&&saved?.user?.id)friendSession=saved;
   }
   if(friendSession)try{await loadFriendAccount();}catch(e){friendMessage(friendError(e));}
-  if(friendSharing&&friendRead(FRIEND_DIRTY)?.owner===friendSession?.user?.id)scheduleFriendSync();
   if(activePage==="friends")await renderFriendsPage();
 }
 window.addEventListener("online",async()=>{
   if(!friendSession||!publicCloudConfig())return;
-  try{await loadFriendAccount();if(friendSharing&&friendRead(FRIEND_DIRTY)?.owner===friendSession.user.id)scheduleFriendSync();}catch{}
+  try{await loadFriendAccount();}catch{}
 });
 setupFriends().catch(()=>{});
